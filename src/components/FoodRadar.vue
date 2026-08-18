@@ -1,5 +1,7 @@
 <script setup>
 import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+const router = useRouter()
 
 const emit = defineEmits(['navigate', 'action'])
 
@@ -7,9 +9,13 @@ const emit = defineEmits(['navigate', 'action'])
 const activeTab = ref('all')
 const selectedDistance = ref('500m')
 
+function openFoodDetails() {
+  router.push('/food-details')
+}
 function handleAction(actionName, payload) {
   emit('action', { action: actionName, payload })
 }
+
 
 function navigateTo(route) {
   emit('navigate', route)
@@ -53,7 +59,7 @@ function navigateTo(route) {
 <!-- Feed Grid -->
 <div class="grid grid-cols-1 sm:grid-cols-3 gap-stack-md xl:gap-stack-lg">
 <!-- Card 1 -->
-<div class="group flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1">
+<div class="group flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1"   @click="openFoodDetails">
 <div class="relative w-full aspect-[4/3]">
 <img class="w-full h-full object-cover" data-alt="A perfectly plated serving of home-style Rajma Chawal (kidney beans curry and rice) in a ceramic bowl. Rich, dark red gravy over fluffy white rice. Warm, appetizing lighting with a soft, natural background. Viewed from a slightly elevated angle. Modern, clean aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2JTW5FImDzDtuE_b4RgwLtdsalfoL6xqkc-DiNyFH_k05u_KIKR70a9lSyUkKSJr7wJYpq6tdMx3EMSKSP1XDjkSIQMzkZCmYhg1m2eJfPrH2kjIf3u_AP2iwfmdiyHr6P9-iGwDjzBqOT5NPsdysFrJlQBxKt4BM-fr3IcBqAJT_pm-GSzrgkkL3kefly2Zn0MUDB3EnHRDb0PY9SgShgvhoSMXqyG-MamO7TV7GDe5hkk4lWEWB">
 <div class="absolute top-stack-md left-stack-md bg-surface/90 backdrop-blur-sm px-base py-[2px] rounded-full flex items-center gap-1 shadow-sm">
@@ -91,7 +97,7 @@ function navigateTo(route) {
 </div>
 </div>
 <!-- Card 2 -->
-<div class="group flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1">
+<div class="group flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1"   @click="openFoodDetails">
 <div class="relative w-full aspect-[4/3]">
 <img class="w-full h-full object-cover" data-alt="A plate of fresh, steaming Poha garnished with fresh coriander, peanuts, and sev. Vibrant yellow turmeric color. Served with a slice of lemon on the side. Bright, morning sunlight casting soft shadows. Tactile, inviting presentation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBSiY-_ke5bvoYMnuS878iN1z5logR-BeqxUJEHzR0SvQOeC4jt_dxQ4J_pm-B3vJu71wsNbC1BkSJrnUz9GhxDA6JFC9OGTB8KJqbwP1bi_Fi5Xax6tGsoCn7vR3Lmt3AzvxU6YFGadF91MwkZ3MNyzMDH5EsClXsaqqSEnHLEWK8G2DgTcsCngCiJg370lJ60FkztzVdwehIvvWXTLjbHeOTQDaSKgkahjEoOEda3AVRNy4QWAs0">
 <div class="absolute top-stack-md left-stack-md bg-surface/90 backdrop-blur-sm px-base py-[2px] rounded-full flex items-center gap-1 shadow-sm">
@@ -129,7 +135,7 @@ function navigateTo(route) {
 </div>
 </div>
 <!-- Card 3 -->
-<div class="group flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1">
+<div class="group flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1"   @click="openFoodDetails">
 <div class="relative w-full aspect-[4/3]">
 <img class="w-full h-full object-cover" data-alt="Three crispy golden-brown samosas on a rustic wooden board, accompanied by vibrant green mint chutney and sweet brown tamarind chutney in small clay bowls. Steam rising slightly. Warm, cozy evening lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcd0282erD15zW96fZhn9jWGRsYVoM4zJrDGkFbMEq8Frn0GCTgVnk3oO6s7vtZpa2_vRjorpprFtDD4H6JksbVmFas7gPbn2Zs7J_wHAWeZfS2RfDoEDuNm155OwIWAck5Bdr6ztxIoFkbJvJnAjGnAaK3i1tbz8IZ77XE4jRegyUU5DCZjtiOEcUVMx1puRgXcJdvlipWmPUTvtMuZ2b0yTfAga3im8L_IgjmIzf8vxnugfBX-iX">
 <div class="absolute top-stack-md left-stack-md bg-surface/90 backdrop-blur-sm px-base py-[2px] rounded-full flex items-center gap-1 shadow-sm">

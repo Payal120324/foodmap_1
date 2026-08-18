@@ -1,6 +1,8 @@
 <script setup>
 import { ref } from 'vue'
+import { useRouter } from 'vue-router'
 
+const router = useRouter()
 const emit = defineEmits(['navigate', 'action'])
 
 // Component State & Methods
@@ -50,10 +52,10 @@ function navigateTo(route) {
 <div class="mt-8 mb-2 px-4">
 <span class="font-label-sm text-on-surface-variant/70 uppercase tracking-wider">Account</span>
 </div>
-<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-variant/50 hover:text-on-surface transition-colors" href="#">
+<RouterLink   to="/vendor-profile" class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-variant/50 hover:text-on-surface transition-colors" href="#">
 <span class="material-symbols-outlined text-[24px]">person</span>
 <span class="font-label-md text-[15px]">Profile</span>
-</a>
+</RouterLink>
 <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-variant/50 hover:text-on-surface transition-colors" href="#">
 <span class="material-symbols-outlined text-[24px]">settings</span>
 <span class="font-label-md text-[15px]">Settings</span>

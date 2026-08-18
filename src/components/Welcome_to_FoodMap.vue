@@ -1,5 +1,8 @@
 <script setup>
 import { ref, computed, nextTick, onMounted, onBeforeUnmount } from 'vue'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
 
 const emit = defineEmits(['auth-success', 'explore-guest', 'role-selected'])
 
@@ -34,6 +37,8 @@ function sanitizePhone(e) {
   phoneNumber.value = e.target.value.replace(/\D/g, '').slice(0, 10)
   if (phoneError.value) phoneError.value = ''
 }
+
+
 
 function startResendCountdown() {
   resendTimer.value = 30
@@ -118,6 +123,7 @@ function resendOtp() {
   }
 }
 
+/*
 function verifyOtp() {
   if (!isOtpComplete.value) return
   isSubmitting.value = true
@@ -131,9 +137,17 @@ function verifyOtp() {
     })
   }, 900)
 }
+*/
+function verifyOtp() {
+  if (selectedRole.value === 'vendor') {
+    router.push('/vendor-dashboard')
+  } else if (selectedRole.value === 'resident') {
+    router.push('/food-radar')
+  }
+}
 
 function handleGuestExplore() {
-  emit('explore-guest')
+  router.push('/guest')
 }
 
 function handleComplete() {
@@ -371,7 +385,7 @@ onBeforeUnmount(() => {
                 <button
                   type="submit"
                   class="submit-btn"
-                  :disabled="phoneNumber.length !== 10 || isSubmitting"
+                  :disabled="phoneNumber.length === 0 || isSubmitting"
                 >
                   <span v-if="!isSubmitting">Send Verification Code</span>
                   <span v-else class="loading-state">
@@ -418,7 +432,7 @@ onBeforeUnmount(() => {
                   </button>
                 </div>
 
-                <button
+                <!-- <button
                   type="submit"
                   class="submit-btn"
                   :disabled="!isOtpComplete || isSubmitting"
@@ -428,7 +442,13 @@ onBeforeUnmount(() => {
                     <span class="spinner"></span>
                     Verifying...
                   </span>
-                </button>
+                </button> -->
+                <button
+                  type="submit"
+                   class="submit-btn"
+                    > 
+                    Verify Number →
+                 </button>
               </form>
 
               <!-- STEP 4: Success State -->
