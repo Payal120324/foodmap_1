@@ -17,7 +17,7 @@ function navigateTo(route) {
 </script>
 
 <template>
-<div class="component-root w-full min-h-screen bg-background text-on-surface">
+<div class="component-root w-full h-screen flex flex-row bg-background text-on-surface overflow-hidden">
     <!-- Desktop Sidebar Navigation -->
 <nav class="hidden md:flex w-[280px] bg-surface border-r border-surface-variant flex-col h-full flex-shrink-0 relative z-20">
 <!-- App Logo -->
@@ -74,7 +74,7 @@ function navigateTo(route) {
 </div>
 </nav>
 <!-- Main Content Area -->
-<main class="flex-1 flex flex-col h-full bg-background relative min-w-0">
+<main class="flex-1 flex flex-col h-full bg-background relative min-w-0 overflow-hidden">
 <!-- Desktop Header -->
 <header class="h-20 bg-surface/80 backdrop-blur-xl border-b border-surface-variant flex items-center justify-between px-container-margin sticky top-0 z-30 shrink-0">
 <div class="flex items-center gap-4">
@@ -227,7 +227,7 @@ function navigateTo(route) {
 </section>
 </div>
 <!-- Right Column (Sidebar Stats & Info) -->
-<div class="flex flex-col gap-6 md:sticky md:top-6">
+<div class="flex flex-col gap-6 lg:sticky lg:top-6">
 <!-- Location & Pickup Context -->
 <div class="bg-surface rounded-2xl p-5 border border-surface-variant shadow-sm relative overflow-hidden group">
 <div class="absolute inset-0 opacity-[0.03] group-hover:opacity-[0.05] transition-opacity pointer-events-none" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBOLtG6giOshXM8RdoK5K-Tin__uI-DsdfAuSToFXSpizWC6lmfnilxbfbpxnQ0o6h6mTfZGzzC2BWwp8ucmyN734TxKJDJkRNZ9aAdMB8REWNLgdcuKt8csz8fweqR6HEqagy1DKaJ0bJLhF1oTlKUyeDl0s2T5sRZrvOp0XfW14KurIRKloCjh5ABhKbRT-lbhCkNoSXGwhg-opld6l30a0oPbbF-rDbwOkxdWVKB8vurSGIqoBkb'); background-size: cover; background-position: center;"></div>

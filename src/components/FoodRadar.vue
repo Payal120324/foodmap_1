@@ -51,7 +51,7 @@ function navigateTo(route) {
 <button class="whitespace-nowrap px-gutter py-base rounded-full border border-outline-variant text-on-surface-variant font-label-sm uppercase tracking-wider hover:bg-surface-container-high transition-colors">3 km</button>
 </div>
 <!-- Feed Grid -->
-<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-stack-md xl:gap-stack-lg">
 <!-- Card 1 -->
 <div class="group flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1">
 <div class="relative w-full aspect-[4/3]">

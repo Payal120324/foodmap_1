@@ -18,55 +18,71 @@ function navigateTo(route) {
 
 <template>
 <div class="component-root w-full min-h-screen bg-background text-on-surface">
-    <aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col border-r border-outline-variant/20"><div class="p-stack-lg flex items-center gap-base mb-stack-md"><div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center"><span class="material-symbols-outlined text-on-primary">map</span></div><span class="font-headline-lg text-title-md tracking-tight text-primary">FoodMap</span></div><nav class="flex-1 px-base space-y-stack-sm" data-active-classes="bg-primary-container text-on-primary-container font-bold shadow-sm"><div class="space-y-stack-sm" id="nav-resident"><a aria-current="page" class="flex items-center px-gutter py-stack-md rounded-lg transition-all bg-primary-container text-on-primary-container font-bold shadow-sm" data-path="home" href="#">Home</a><a class="flex items-center px-gutter py-stack-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md" data-path="explore" href="#">Explore</a><a class="flex items-center px-gutter py-stack-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md" data-path="orders" href="#">My Orders</a><a class="flex items-center px-gutter py-stack-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md" data-path="notifications" href="#">Notifications</a><a class="flex items-center px-gutter py-stack-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md" data-path="profile" href="#">Profile</a></div><div class="space-y-stack-sm hidden" id="nav-vendor"><a class="flex items-center px-gutter py-stack-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md" data-path="dashboard" href="#">Vendor Home</a><a class="flex items-center px-gutter py-stack-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md" data-path="listings" href="#">Listings</a><a class="flex items-center px-gutter py-stack-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md" data-path="vendor-orders" href="#">Vendor Orders</a><a class="flex items-center px-gutter py-stack-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md" data-path="profile" href="#">Profile</a></div></nav><div class="px-base py-stack-lg border-t border-outline-variant/20"><div class="flex items-center gap-gutter px-gutter py-stack-md rounded-xl bg-surface-container"><div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center"><span class="material-symbols-outlined text-on-secondary text-[18px]">person</span></div><div class="flex flex-col"><span class="font-label-md text-on-surface leading-none">John Doe</span><span class="text-[10px] text-on-surface-variant uppercase tracking-wider mt-1">Account Active</span></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-20 bg-surface/90 backdrop-blur-md z-40 flex items-center px-container-margin justify-between border-b border-outline-variant/10"><div class="flex-1 max-w-lg"><div class="flex items-center bg-surface-container-high/40 rounded-full px-gutter py-base border border-outline-variant/20 hover:border-primary/40 transition-colors cursor-pointer"><span class="material-symbols-outlined text-primary mr-base text-xl">location_on</span><span class="text-body-md text-on-surface font-medium">Bhandup West, Mumbai</span><span class="material-symbols-outlined text-on-surface-variant ml-auto">search</span></div></div><div class="flex items-center gap-gutter"><div class="flex bg-surface-container-high p-1 rounded-full border border-outline-variant/20"><button class="px-gutter py-1.5 rounded-full text-label-sm transition-all bg-primary text-on-primary" id="toggle-resident">Resident Mode</button><button class="px-gutter py-1.5 rounded-full text-label-sm transition-all text-on-surface-variant" id="toggle-vendor">Vendor Mode</button></div><button class="p-base hover:bg-surface-container rounded-full text-on-surface-variant relative"><span class="material-symbols-outlined">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 bg-primary rounded-full"></span></button></div></header><main class="relative pt-20 min-h-screen bg-background"><div class="flex flex-col w-full h-full p-container-margin md:p-section-gap gap-section-gap relative">
+    <aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col border-r border-outline-variant/20"><div class="p-stack-lg flex items-center gap-base mb-stack-md"><div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center"><span class="material-symbols-outlined text-on-primary">map</span></div><span class="font-headline-lg text-title-md tracking-tight text-primary">FoodMap</span></div><nav class="flex-1 px-base space-y-stack-sm" data-active-classes="bg-primary-container text-on-primary-container font-bold shadow-sm"><div class="space-y-stack-sm" id="nav-resident"><a aria-current="page" class="flex items-center px-gutter py-stack-md rounded-lg transition-all bg-primary-container text-on-primary-container font-bold shadow-sm" data-path="home" href="#">Home</a><a class="flex items-center px-gutter py-stack-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md" data-path="explore" href="#">Explore</a><a class="flex items-center px-gutter py-stack-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md" data-path="orders" href="#">My Orders</a><a class="flex items-center px-gutter py-stack-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md" data-path="notifications" href="#">Notifications</a><a class="flex items-center px-gutter py-stack-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md" data-path="profile" href="#">Profile</a></div><div class="space-y-stack-sm hidden" id="nav-vendor"><a class="flex items-center px-gutter py-stack-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md" data-path="dashboard" href="#">Vendor Home</a><a class="flex items-center px-gutter py-stack-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md" data-path="listings" href="#">Listings</a><a class="flex items-center px-gutter py-stack-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md" data-path="vendor-orders" href="#">Vendor Orders</a><a class="flex items-center px-gutter py-stack-md rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-md" data-path="profile" href="#">Profile</a></div></nav><div class="px-base py-stack-lg border-t border-outline-variant/20"><div class="flex items-center gap-gutter px-gutter py-stack-md rounded-xl bg-surface-container"><div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center"><span class="material-symbols-outlined text-on-secondary text-[18px]">person</span></div><div class="flex flex-col"><span class="font-label-md text-on-surface leading-none">John Doe</span><span class="text-[10px] text-on-surface-variant uppercase tracking-wider mt-1">Account Active</span></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-20 bg-surface/90 backdrop-blur-md z-40 flex items-center px-container-margin justify-between border-b border-outline-variant/10"><div class="flex-1 max-w-lg"><div class="flex items-center bg-surface-container-high/40 rounded-full px-gutter py-base border border-outline-variant/20 hover:border-primary/40 transition-colors cursor-pointer"><span class="material-symbols-outlined text-primary mr-base text-xl">location_on</span><span class="text-body-md text-on-surface font-medium">Bhandup West, Mumbai</span><span class="material-symbols-outlined text-on-surface-variant ml-auto">search</span></div></div><div class="flex items-center gap-gutter"><div class="flex bg-surface-container-high p-1 rounded-full border border-outline-variant/20"><button class="px-gutter py-1.5 rounded-full text-label-sm transition-all bg-primary text-on-primary" id="toggle-resident">Resident Mode</button><button class="px-gutter py-1.5 rounded-full text-label-sm transition-all text-on-surface-variant" id="toggle-vendor">Vendor Mode</button></div><button class="p-base hover:bg-surface-container rounded-full text-on-surface-variant relative"><span class="material-symbols-outlined">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 bg-primary rounded-full"></span></button></div></header><main class="relative pt-20 min-h-screen bg-background"><div class="flex flex-col w-full h-full p-container-margin lg:p-stack-lg max-w-[1440px] mx-auto gap-stack-lg relative">
 <!-- Decorative background element -->
 <div class="absolute -top-40 -left-40 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
-<div class="max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter relative z-10">
+<div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 relative z-10 items-stretch">
 <!-- Left Column: Item Summary -->
-<div class="lg:col-span-5 flex flex-col gap-stack-lg relative">
-<div class="sticky top-24">
-<div class="flex flex-col bg-surface-container rounded-2xl overflow-hidden shadow-lg shadow-on-surface/5 relative group transition-transform duration-300 hover:scale-[1.01]">
-<div class="relative h-64 md:h-80 w-full bg-surface-variant overflow-hidden">
+<div class="lg:col-span-6 flex flex-col h-full w-full relative">
+<div class="w-full h-full flex flex-col bg-surface-container rounded-2xl overflow-hidden shadow-lg shadow-on-surface/5 relative group transition-all duration-300">
+<div class="relative w-full flex-1 min-h-[360px] lg:min-h-[440px] bg-surface-variant overflow-hidden">
 <div class="absolute inset-0 bg-cover bg-center w-full h-full transform transition-transform duration-700 group-hover:scale-105" data-alt="A warm, highly stylized top-down macro shot of a steaming plate of Rajma Chawal (kidney bean curry and rice) on a rustic wooden table. The lighting is soft and golden, highlighting the rich deep red of the curry against the fluffy white rice. A small side of sliced raw red onions and a wedge of lime sits nearby. The overall aesthetic feels like a high-end food magazine, using the Deep Coral brand color subtly in the shadows and props." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDafFZxnWsDWN7qKTYJnlTescjOm7k0iERE7lKpfB2DOFewnAuGRBkf4ocUXtqvpZjmz4KSOsOwe0aehBprIbEbO5OsklrbQYgCBG9xttPncOkUpk0NfRBo3K1JNZ0JaKdRffcxRpp3PdQwd0wbScixFwGCqcCVtTQ1rdSuLc0IiwmCzy9S0x2m6XrpiQz_ZzicvlbR_1YKJQ3q_8f11-3P0U9xKJp0RriHs6Qe-O6D7xbA8SS-rGMs')"></div>
-<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-<div class="absolute bottom-stack-md left-stack-md flex gap-stack-sm">
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+<div class="absolute top-stack-md left-stack-md flex items-center gap-2">
+<span class="bg-surface/90 backdrop-blur-md text-on-surface font-label-sm text-[12px] px-3 py-1 rounded-full font-semibold shadow-sm flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-[#16a34a]"></span>
+Home Kitchen
+</span>
+</div>
+<div class="absolute bottom-stack-md left-stack-md right-stack-md flex justify-between items-end">
+<div class="flex gap-stack-sm">
 <div class="bg-primary/90 backdrop-blur-sm text-on-primary font-label-sm px-3 py-1 rounded-full flex items-center gap-1 shadow-sm">
 <span class="material-symbols-outlined text-[14px]">star</span>
-                                4.9
-                            </div>
+4.9 (120+)
+</div>
 <div class="bg-surface/90 backdrop-blur-sm text-on-surface font-label-sm px-3 py-1 rounded-full flex items-center gap-1 shadow-sm">
-<span class="material-symbols-outlined text-[14px]">local_fire_department</span>
-                                Spiced
-                            </div>
+<span class="material-symbols-outlined text-[14px] text-primary">local_fire_department</span>
+Fresh &amp; Hot
 </div>
 </div>
-<div class="p-container-margin flex flex-col gap-stack-sm bg-surface-container">
+</div>
+</div>
+<div class="p-container-margin flex flex-col gap-stack-md bg-surface-container flex-shrink-0">
 <div class="flex justify-between items-start">
+<div>
 <h2 class="font-display-lg text-headline-lg text-on-surface">Rajma Chawal</h2>
-<span class="font-headline-lg text-title-md text-primary">₹80</span>
-</div>
-<div class="flex items-center gap-2 text-on-surface-variant">
+<div class="flex items-center gap-2 text-on-surface-variant mt-1">
 <div class="w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden">
 <span class="material-symbols-outlined text-[14px] text-on-secondary-container">restaurant</span>
 </div>
-<span class="font-label-md">Anjali's Kitchen</span>
+<span class="font-label-md font-medium text-on-surface">Anjali's Kitchen</span>
 <span class="text-tertiary mx-1">•</span>
-<span class="font-label-sm flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">location_on</span> 1.2 km away</span>
-</div>
-<p class="font-body-md text-body-md text-on-surface-variant mt-stack-md leading-relaxed">
-                            Classic North Indian comfort food. Slow-cooked kidney beans in a rich tomato-onion gravy, served over fragrant basmati rice. Homemade style.
-                        </p>
+<span class="font-label-sm flex items-center gap-1 text-on-surface-variant"><span class="material-symbols-outlined text-[14px]">location_on</span> 1.2 km away</span>
 </div>
 </div>
-<!-- Decorative elements left column -->
-<div class="mt-stack-lg flex items-center gap-stack-md opacity-60 ml-4 hidden lg:flex">
-<div class="h-[1px] flex-1 bg-outline-variant/30"></div>
-<span class="font-label-sm tracking-widest uppercase text-tertiary [writing-mode:vertical-rl] rotate-180">Secure Checkout</span>
+<div class="text-right">
+<span class="font-headline-lg text-title-md text-primary font-bold">₹80</span>
+<span class="block text-[11px] text-on-surface-variant">per portion</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+Classic North Indian comfort food. Slow-cooked kidney beans in a rich tomato-onion gravy, served over fragrant basmati rice. Homemade style.
+</p>
+<div class="grid grid-cols-2 gap-2 pt-2 border-t border-outline-variant/20">
+<div class="flex items-center gap-2 text-[12px] font-label-sm text-on-surface-variant bg-surface-container-low p-2.5 rounded-lg">
+<span class="material-symbols-outlined text-primary text-[16px]">verified</span>
+<span>100% Home Cooked</span>
+</div>
+<div class="flex items-center gap-2 text-[12px] font-label-sm text-on-surface-variant bg-surface-container-low p-2.5 rounded-lg">
+<span class="material-symbols-outlined text-[#16a34a] text-[16px]">eco</span>
+<span>Eco-friendly Pack</span>
+</div>
+</div>
 </div>
 </div>
 </div>
 <!-- Right Column: Controls & Summary -->
-<div class="lg:col-span-7 flex flex-col gap-stack-lg">
+<div class="lg:col-span-6 flex flex-col gap-stack-lg">
 <!-- Setup Block -->
 <div class="bg-surface rounded-2xl p-container-margin shadow-md shadow-on-surface/5 flex flex-col gap-stack-lg relative overflow-hidden">
 <div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl -mr-16 -mt-16 pointer-events-none"></div>
